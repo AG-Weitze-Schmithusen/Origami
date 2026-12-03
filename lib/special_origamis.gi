@@ -18,14 +18,17 @@ InstallGlobalFunction(StaircaseOrigami, function(length, height, steps)
 		sigma_h := sigma_h * sigma_h_step;
 	od;
 	sigma_v := ();
-	for step in [1 .. steps-1] do
-		sigma_v_step := [];
+	if length <> 1 then #  In this case we decompose the surface into its steps
+	   for step in [1 .. steps-1] do
+	   	sigma_v_step := [];
 		sigma_v_step := CycleFromList([step*length+(step-1)*height .. step*(length+height)+1]);
 		sigma_v := sigma_v * sigma_v_step;
-	od;
-	sigma_v := sigma_v * CycleFromList([steps*length+(steps-1)*height .. steps*(length+height)]);	#Loop one shorter because the last cycle is one shorter.
-
-	return OrigamiNormalForm(Origami(sigma_h, sigma_v));
+	   od;	   	
+	   sigma_v := sigma_v * CycleFromList([steps*length+(steps-1)*height .. steps*(length+height)]);	#Loop one shorter because the last cycle is one shorter.
+	else      # The case length == 1 has to be consdiered separately
+	   sigma_v := CycleFromList([1..steps*(length+height)]);
+	fi;
+	return Origami(sigma_h, sigma_v);
 end);
 
 InstallGlobalFunction(XOrigami, function(d)
