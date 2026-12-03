@@ -14,14 +14,14 @@ InstallGlobalFunction(StaircaseOrigami, function(length, height, steps)
 	sigma_h := ();
 	for step in [1 .. steps] do
 		sigma_h_step := [];
-		sigma_h_step[step] := CycleFromList([(step-1)*(length+height)+1 .. (step-1)*(length+height)+length]);
-		sigma_h := sigma_h * sigma_h_step[step];
+		sigma_h_step := CycleFromList([(step-1)*(length+height)+1 .. (step-1)*(length+height)+length]);
+		sigma_h := sigma_h * sigma_h_step;
 	od;
 	sigma_v := ();
 	for step in [1 .. steps-1] do
 		sigma_v_step := [];
-		sigma_v_step[step] := CycleFromList([step*length+(step-1)*height .. step*(length+height)+1]);
-		sigma_v := sigma_v * sigma_v_step[step];
+		sigma_v_step := CycleFromList([step*length+(step-1)*height .. step*(length+height)+1]);
+		sigma_v := sigma_v * sigma_v_step;
 	od;
 	sigma_v := sigma_v * CycleFromList([steps*length+(steps-1)*height .. steps*(length+height)]);	#Loop one shorter because the last cycle is one shorter.
 
@@ -44,22 +44,21 @@ end);
 
 InstallGlobalFunction(ElevatorOrigami, function(length, height, steps)
 	local sigma_h, sigma_h_step, sigma_v, sigma_v_step, step;
-
 	sigma_h := ();
-	sigma_h_step := [];
 	for step in [1 .. steps] do
+	    	sigma_h_step := [];
 		sigma_h_step[step] := CycleFromList([(step-1)*(length+height)+1 .. (step-1)*(length+height)+length]);
 		sigma_h := sigma_h * sigma_h_step[step];
 	od;
 
 	sigma_v := ();
-	sigma_v_step := [];
 	for step in [1 .. steps-1] do
-		sigma_v_step[step] := CycleFromList([step*length+(step-1)*height .. step*(length+height)+1]);
-		sigma_v := sigma_v * sigma_v_step[step];
+	    	sigma_v_step := [];
+		sigma_v_step := CycleFromList([step*length+(step-1)*height .. step*(length+height)+1]);
+		sigma_v := sigma_v * sigma_v_step;
 	od;
-	if length > 1 then # connecting only necessary if length > 1; otherwise the connection is already given
 		sigma_v_step := [steps*length+(steps-1)*height .. steps*(length+height)];
+		if length > 1 then # connecting only necessary if length > 1; otherwise the connection is already given		
 		Add(sigma_v_step, 1); #connecting the last tile of the last step to the first tile of the first step
 		sigma_v := sigma_v * CycleFromList(sigma_v_step);
 	fi;

@@ -37,6 +37,12 @@ DeclareGlobalFunction("XOrigami");
 #! @Returns A special origami
 #! @Description
 #! The staircase origami consists of $d$ steps of height $b$ and length $a$.
+#! a,b,d are natural numbers, a,d >= 1
+#! Each step consists of a + b squares Q_1,...,Q_{a+b} where:
+#! the right edge of Q_i is glued to the left edge of Q_{i+1} for i in {1,...,a-1}
+#! the upper edge of Q_i is glued to the lower edge of Q_{i+1} for i in {a,...,a+b-1}
+#! the upper edge of Q_{a+b} in Step j is glued to the lower edge of Q_1 in Step j+1 for j in {1,..,d-1}
+#! for all edges: in the given picture opposite edges are glued
 #! @BeginExampleSession
 #! gap> StaircaseOrigami(2,0,3);
 #! Origami((1,2)(3,4)(5,6), (2,3)(4,5), 6)
