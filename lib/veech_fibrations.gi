@@ -53,6 +53,9 @@ InstallMethod(PrimeKernelOrder, [IsOrigami, IsPosInt], function(O, p)
   gens := ShallowCopy(GeneratorsOfGroup(G));
   Apply(gens, A -> ActionOfMatrixOnHom(O, A) * One(Sp(2 * Genus(O), p)));
   H := Group(gens);
+  if -One(H) in H then
+    return Order(H) / 2;
+  fi;
   return Order(H);
 end);
 
