@@ -12,3 +12,5 @@ ReadPackage("Origami", "lib/special_origamis.gi");
 ReadPackage("Origami", "lib/homologyaction.gi");
 ReadPackage("Origami", "lib/systoles.gi");
 ReadPackage("Origami", "lib/dessins.gi");
+ReadPackage("Origami", "lib/veech_fibrations.gi");
+
