@@ -3,7 +3,7 @@ PQueue_push := function(q, elem)
     local low, high, mid;
 
     low := 1;
-    high := Length(q);
+    high := Length(q) + 1;
     
     while low < high do
         mid := Int((low + high) * 0.5);
@@ -451,7 +451,7 @@ SystolicRatioOfNormalOrigamis := function(from, to)
 
         result1 := SystolicRatio(o);
         result2 := SystolicRatio(o, true);
-        if result1.combinatorial_length = true or result2.combinatorial_length = true then
+        if result1.combinatorial_length = 3 or result2.combinatorial_length = 3 then
             return [o, Stratum(o), result1.systolic_ratio, result2.systolic_ratio, true];
         fi;
         return [o, Stratum(o), result1.systolic_ratio, result2.systolic_ratio, false];

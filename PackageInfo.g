@@ -1,8 +1,8 @@
 SetPackageInfo( rec(
 	PackageName := "Origami",
 	Subtitle := "Computing Veech groups of origamis",
-	Version := "2.0.3",
-	Date := "04/05/2026",
+	Version := "2.0.7",
+	Date := "19/11/2026",
 	AvailabilityTest := ReturnTrue,
 	Status := "other",
 	License := "GPL-3.0-or-later",
@@ -17,13 +17,20 @@ SetPackageInfo( rec(
 ),
 
 Dependencies := rec(
-		GAP := "4.12",
+		GAP := ">= 4.13",
 
-		NeededOtherPackages := [["ModularGroup", "2.0.1"], ["Orb", "4.7.6"]],
+		NeededOtherPackages := [["ModularGroup", "2.0.1"], ["Orb", "4.7.6"], ["SmallGrp", "1.3"]],
+
+		SuggestedOtherPackages := [["IO", "4.5.1"]],
 
 		ExternalConditions := []
 
 ),
+
+# pickling of origamis, loaded as soon as IO is loaded
+Extensions := [
+	rec( needed := [ [ "IO", "4.5.1" ] ], filename := "lib/io.g" ),
+],
 
 Persons := [
 	rec(
@@ -42,19 +49,19 @@ Persons := [
 		Institution   := "Universität des Saarlandes"
 	),
 	rec(
-		LastName      := "Engelhardt",
-		FirstNames    := "Sebastian",
-		IsAuthor      := true,
-		IsMaintainer  := true,
-		Email         := "seen00001@stud.uni-saarland.de",
-		WWWHome       := "https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html",
-		PostalAddress := Concatenation( [
-										 	"AG Weitze-Schmithüsen\n",
-										 	"FR 6.1 Mathematik\n",
-										 	"Universität des Saarlandes\n",
-										 	"D-66041 Saarbrücken" ] ),
-		Place         := "Saarbrücken",
-		Institution   := "Universität des Saarlandes"
+	LastName      := "Engelhardt",
+	FirstNames    := "Sebastian",
+	IsAuthor      := true,
+	IsMaintainer  := true,
+	Email         := "sebastian.engelhardt@tugraz.at",
+	WWWHome       := "https://www.geometrie.tugraz.at/engelhardt",
+	PostalAddress := Concatenation( [
+									 	"Institute of Geometry, TU Graz\n",
+									 	"Kopernikusgasse 24\n",
+									 	"8010 Graz\n",
+                    					"Austria" ] ),
+	Place         := "Graz",
+	Institution   := "Technische Universität Graz"
 	),
 	rec(
 		LastName      := "Ertl",
@@ -107,13 +114,12 @@ Persons := [
 		FirstNames    := "Alexander",
 		IsAuthor      := true,
 		IsMaintainer  := false,
-		Email         := "s8alrogo@stud.uni-saarland.de",
-		WWWHome       := "https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html",
+		Email         := "rogovskyy@cs.uni-saarland.de",
+		WWWHome       := "https://cc.cs.uni-saarland.de/rogovskyy",
 		PostalAddress := Concatenation( [
-										 	"AG Weitze-Schmithüsen\n",
-										 	"FR 6.1 Mathematik\n",
-										 	"Universität des Saarlandes\n",
-										 	"D-66041 Saarbrücken" ] ),
+										 	"Saarland Informatics Campus\n",
+										 	"Building E1 3\n",
+										 	"D-66123 Saarbrücken" ] ),
 		Place         := "Saarbrücken",
 		Institution   := "Universität des Saarlandes"
 	),
@@ -122,13 +128,12 @@ Persons := [
 		FirstNames    := "Pascal",
 		IsAuthor      := true,
 		IsMaintainer  := true,
-		Email         := "s8pcschu@stud.uni-saarland.de",
-		WWWHome       := "https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html",
+		Email         := "pascal.schumann@dfki.de",
+		WWWHome       := "https://mosi.uni-saarland.de/person/pascal-schumann/",
 		PostalAddress := Concatenation( [
-										 	"AG Weitze-Schmithüsen\n",
-										 	"FR 6.1 Mathematik\n",
-										 	"Universität des Saarlandes\n",
-										 	"D-66041 Saarbrücken" ] ),
+										 	"Saarland Informatics Campus\n",
+										 	"Campus D3.1 (DFKI)\n",
+										 	"D-66123 Saarbrücken" ] ),
 		Place         := "Saarbrücken",
 		Institution   := "Universität des Saarlandes"
 	),
@@ -144,14 +149,14 @@ Persons := [
                        "Johann Wolfgang Goethe-Universität\n",
                        "Robert-Mayer-Str. 6-8\n",
                        " D-60325 Frankfurt am Main"] ),
-		Place         := "Saarbrücken",
-		Institution   := "Universität des Saarlandes"
+		Place         := "Frankfurt am Main",
+		Institution   := "Johann Wolfgang Goethe-Universität"
     ),
     rec(
 		LastName      := "Wagmann",
 		FirstNames    := "Hannah",
 		IsAuthor      := true,
-		IsMaintainer  := true,
+		IsMaintainer  := false,
 		Email         := "wagmann@math.uni-sb.de",
 		WWWHome       := "https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen/team/hannah-wagmann.html",
 		PostalAddress := Concatenation( [
@@ -202,12 +207,12 @@ BannerString := Concatenation("""
 ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 Loading  Origami """, ~.Version, """ (Computing Veech groups of origamis)
 by Leo Emmerich (https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html),
-   Sebastian Engelhardt (https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html),
+   Sebastian Engelhardt (https://www.geometrie.tugraz.at/engelhardt),
    Simon Ertl (https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html),
    Luca Junk (https://www.uni-saarland.de/lehrstuhl/weber-moritz/team/luca-junk.html),
    Pascal Kattler (https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen/team/pascal-kattler.html),
-   Alexander Rogovskyy (https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html),
-   Pascal Schumann (https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen.html),
+   Alexander Rogovskyy (https://cc.cs.uni-saarland.de/rogovskyy),
+   Pascal Schumann (https://mosi.uni-saarland.de/person/pascal-schumann),
    Andrea Thevis (https://www.uni-frankfurt.de/115635174/Dr__Andrea_Thevis),
    Hannah Wagmann (https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen/team/hannah-wagmann.html), and
    Gabriela Weitze-Schmithüsen (https://www.uni-saarland.de/lehrstuhl/weitze-schmithuesen/team/gabriela-weitze-schmithuesen.html).
