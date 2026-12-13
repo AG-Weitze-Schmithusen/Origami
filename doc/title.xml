@@ -1,11 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<!DOCTYPE Book SYSTEM "gapdoc.dtd" [
- <#Include SYSTEM "_entities.xml">
-]>
-
-<Book Name="Origami">
-
 <TitlePage>
   <Title>The <Package>Origami</Package> Package</Title>
   <Subtitle>Computing Veech groups of origamis</Subtitle>
@@ -97,20 +89,3 @@
 
 
   </TitlePage>
-
-<TableOfContents/>
-
-<Body>
-  
-  <#Include SYSTEM "intro.xml">
-  <#Include SYSTEM "functionality.xml">
-  <#Include SYSTEM "homologyaction.xml">
-  <#Include SYSTEM "_AutoDocMainFile.xml">
-
-</Body>
-
-<Bibliography Databases="manual"/>
-
-<TheIndex/>
-
-</Book>
