@@ -34,7 +34,7 @@ DeclareGlobalFunction("SystoleLength");
 DeclareGlobalFunction("SystolicRatio");
 #! @Arguments from to stratum [equilateral]
 #! @Returns a record containing the maximal systolic ratio in <C>stratum</C>, an origami representing the maximum and
-#! a bool value indicating if a combinatorial length of three occured during the computation
+#! a bool value indicating if a combinatorial length of three occurred during the computation
 #! @Description
 #! Computes the maximal systolic ratio of all origamis from degree <C>from</C> to degree <C>to</C> in the stratum
 #! <C>stratum</C>.

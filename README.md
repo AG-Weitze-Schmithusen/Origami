@@ -1,7 +1,7 @@
 # README file for the GAP package Origami
 
 This package provides calculations for origamis, also called square-tiled surfaces. These are translation surfaces, obtained by gluing the edges of squares. These surfaces can equivalently be described as coverings of a torus.
-This package calcultates basic properties of origamis, such as stratum and genus. The main feature of the package is the calculation of Veech groups of origamis.
+This package calculates basic properties of origamis, such as stratum and genus. The main feature of the package is the calculation of Veech groups of origamis.
 
 ## Using the package
 

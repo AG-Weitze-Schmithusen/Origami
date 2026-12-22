@@ -130,7 +130,7 @@ Origami((1,6,2,8,3,5,4), (1,6,4,7,5,3)(2,8), 8)
   <Oper Name="ActionOfT" Arg="O"/>
   <Returns>An origami.</Returns>
   <Description>
-    For a given origami <A>O</A> this methods computes the origami <M>T.O</M> as described above.
+    For a given origami <A>O</A> this method computes the origami <M>T.O</M> as described above.
 <Example><![CDATA[
 gap> O:= Origami((1,6,4,7,5,3)(2,8), (1,4,5,3,8,2,6), 8);
 Origami((1,6,4,7,5,3)(2,8), (1,4,5,3,8,2,6), 8)
@@ -144,7 +144,7 @@ Origami((1,6,4,7,5,3)(2,8), (1,8,6,4)(5,7), 8)
   <Oper Name="ActionOfSInv" Arg="O"/>
   <Returns>An origami.</Returns>
   <Description>
-    For a given origami <A>O</A> this methods computes the origami <M>S^{-1}.O</M>.
+    For a given origami <A>O</A> this method computes the origami <M>S^{-1}.O</M>.
 <Example><![CDATA[
 gap> O:= Origami((1,6,4,7,5,3)(2,8), (1,4,5,3,8,2,6), 8);
 Origami((1,6,4,7,5,3)(2,8), (1,4,5,3,8,2,6), 8)
@@ -172,7 +172,7 @@ Origami((1,6,4,7,5,3)(2,8), (3,4,7)(5,8,6), 8)
   <Oper Name="ActionOfSL2" Arg="w, O"/>
   <Returns>An origami.</Returns>
   <Description>
-    For a given origami <A>O</A> and a word <A>w</A> in <M>S</M> and <M>T</M> (given as a string), this methods computes the origami <M>w . O</M>.
+    For a given origami <A>O</A> and a word <A>w</A> in <M>S</M> and <M>T</M> (given as a string), this method computes the origami <M>w . O</M>.
 <Example><![CDATA[
 gap> O:= Origami((1,6,4,7,5,3)(2,8), (1,4,5,3,8,2,6), 8);
 Origami((1,6,4,7,5,3)(2,8), (1,4,5,3,8,2,6), 8)
@@ -193,7 +193,7 @@ We consider two origamis to be equivalent (or isomorphic), if they are the same 
   <Oper Name="OrigamiNormalForm" Arg="O"/>
   <Returns>An origami.</Returns>
   <Description>
-    Computes a normal form of a given origami. This normal form has the property that two origamis are equivalent if and only if their normal form are equal.
+    Computes a normal form of a given origami. This normal form has the property that two origamis are equivalent if and only if their normal forms are equal.
     Note that this method does not copy any previously computed attributes from the old origami to the new one.
 <Example><![CDATA[
 gap> O := Origami((1,3,2,4),(2,3));
@@ -276,7 +276,7 @@ gap> IndexOfMonodromyGroup(Origami((1,3,6)(4,5),(2,4,3,5)(7,1)));
   <Attr Name="VeechGroup" Arg="O"/>
   <Returns>A subgroup of <M>{\rm SL}_2(&ZZ;)</M>.</Returns>
   <Description>
-    The Veech group of an origami is a finite-index subgroup of <M>{\rm SL}_2(&ZZ;)</M>. In GAP it is is represented as a <C>ModularSubgroup</C> from the <Package>ModularGroup</Package> package. It is determined by two permutations <M>\sigma_S</M> and <M>\sigma_T</M> describing how the generators <M>S</M> and <M>T</M> of <M>{\rm SL}_2(&ZZ;)</M> act on the left cosets.
+    The Veech group of an origami is a finite-index subgroup of <M>{\rm SL}_2(&ZZ;)</M>. In GAP it is represented as a <C>ModularSubgroup</C> from the <Package>ModularGroup</Package> package. It is determined by two permutations <M>\sigma_S</M> and <M>\sigma_T</M> describing how the generators <M>S</M> and <M>T</M> of <M>{\rm SL}_2(&ZZ;)</M> act on the left cosets.
   Be aware that <C>ModularSubgroup</C> objects are internally stored as two permutations which describe the right action on the right
     cosets. However, there are also setters and getters for the left action on left cosets. To get back <M>\sigma_S</M>
     and <M>\sigma_T</M> from the defined <C>ModularSubgroup</C> object, you have to use the getters <C>SLeftAction</C> and
@@ -455,7 +455,7 @@ Origami((1,2,5)(3,6,9)(4,7,10)(8,11,12), (1,3)(2,7)(4,8)(5,12)(6,11)(9,10), 12)
   <Oper Name="AllNormalOrigamisFromGroup" Arg="G"/>
   <Returns>A list of normal origamis.</Returns>
   <Description>
-    For a given group <A>G</A>, this method computes all normal origamis (up to equivalence) which can be build from <A>G</A>.
+    For a given group <A>G</A>, this method computes all normal origamis (up to equivalence) which can be built from <A>G</A>.
 <Example><![CDATA[
 gap> G := AlternatingGroup(4);
 Alt( [ 1 .. 4 ] )
@@ -491,7 +491,7 @@ Normal Origami( f1 , f1^4, Group( [ f1 ] ) ) ]
 <Section Label="OrigamiExamples">
 <Heading>Constructing examples of origamis</Heading>
 In this section we describe some methods for constructing explicit examples and families of origamis.
-More examples of some special constructions of families of orgamis are given in Chapter <Ref Chap="Chapter_Special-origamis" />.
+More examples of some special constructions of families of origamis are given in Chapter <Ref Chap="Chapter_Special-origamis" />.
 
 
 <ManSection>
@@ -542,7 +542,7 @@ Origami((1,2)(3,5)(4,6), (1,3)(2,4)(5,6), 6)
   <Oper Name="QROFromGroup" Arg="G"/>
   <Returns>A list of origamis.</Returns>
   <Description>
-    Returns a list of all quasi-regular origamis which can be build from the group <A>G</A>.
+    Returns a list of all quasi-regular origamis which can be built from the group <A>G</A>.
   </Description>
 </ManSection>
   
@@ -620,7 +620,7 @@ gap> PointReflectionsOfOrigami(O);
   <Oper Name="AutomorphismsOfOrigami" Arg="O"/>
   <Returns>Two lists consisting of two entries: The first entry is a list of permutations and the second entry is 1 resp. -1.</Returns>
   <Description>
-    Computes all automorphisms of the origami, i.e. the translations and the point reflections. More precisely it returns two lists. The first list contains the translations and is labelel with 1. The second list contains the point reflections and is labeled with -1.
+    Computes all automorphisms of the origami, i.e. the translations and the point reflections. More precisely it returns two lists. The first list contains the translations and is labeled with 1. The second list contains the point reflections and is labeled with -1.
         <Example><![CDATA[
 gap> O := Origami((1,2,3,4), (1,2)(3,4));
 Origami((1,2,3,4), (1,2)(3,4), 4)
@@ -634,7 +634,7 @@ gap> AutomorphismsOfOrigami(O);
   <Oper Name="FixedPointsOfPointReflections" Arg="O, sigma"/>
   <Returns>A list of fixed points. The fixed points are given as lists with three entries.</Returns>
   <Description>
-    This function computes the fixed points of a point reflection <M>\sigma</M>  of the origami <M>O</M> given as permutation of its squares.
+    This function computes the fixed points of a point reflection <M>\sigma</M>  of the origami <M>O</M> given as a permutation of its squares.
     The function does not check whether <M>\sigma</M> is a point reflection, i.e. whether it satisfies  <M>\sigma\circ\sigma_x\circ \sigma^{-1}=\sigma_x^{-1}</M> and <M>\sigma\circ \sigma_y\circ \sigma^{-1}=\sigma_y^{-1}</M>.
     The fixed points are returned in a list with entries <M>[a,b,c]</M>, where <M>a</M> is the square in which the fixed point occurs
     and <M>(b,c)</M> are the local coordinates in the square <M>a</M> and for the lower left corners <M>a</M> is a representative of the connected lower left corners.
@@ -656,7 +656,7 @@ gap> FixedPointsOfPointReflections(O, sigma);
   <Description>
   This function computes the fixed points of a translation <M>\sigma</M> of the origami <M>O</M> given as permutations of its squares.
   The function does not check whether <M>\sigma</M> is a translation, i.e.  whether it satisfies  <M>\sigma\circ\sigma_x\circ \sigma^{-1}=\sigma_x</M> and <M>\sigma\circ \sigma_y\circ \sigma^{-1}=\sigma_y</M>.
-  The fixed points of a translation are always vertices of the squares. Each fixed point is returned as list of vertices, more precisely as the labels of all squares such that the corresponding vertex is the fixed point.
+  The fixed points of a translation are always vertices of the squares. Each fixed point is returned as a list of vertices, more precisely as the labels of all squares such that the corresponding vertex is the fixed point.
 <Example><![CDATA[
 gap> O := Origami((1,2,3,4), (1,2)(3,4));
 Origami((1,2,3,4), (1,2)(3,4), 4)
@@ -673,11 +673,11 @@ gap> FixedPointsOfTranslation(O, sigma);
 <ManSection>
 
   <Oper Name="FixedPointsOfAutomorphism" Arg="O, sigma"/>
-  <Returns>A list of fixed points. The fixed points are presened in the format corresponding of the type, i.e. the format depends on whether the automorphism is a translation or a point reflection.</Returns>
+  <Returns>A list of fixed points. The fixed points are presented in the format corresponding to the type, i.e. the format depends on whether the automorphism is a translation or a point reflection.</Returns>
   <Description>
   This function computes the fixed points of an automorphism <M>\sigma</M> of the origami <M>O</M>.
   If sigma is a point reflection, the fixed points are returned in a list with entries <M>[[a,b,c],d]</M>, where <M>a</M> is the square in which the fixed point occurs,
-  <M>(b,c)</M> are the local coordinates in the square and <M>d</M> is <M>-1</M>. If <M>\sigma</M> is a translation it is returned as list of vertices labeled with 1.
+  <M>(b,c)</M> are the local coordinates in the square and <M>d</M> is <M>-1</M>. If <M>\sigma</M> is a translation it is returned as a list of vertices labeled with 1.
 <Example><![CDATA[
 gap> O := Origami((1,2,3,4), (1,2)(3,4));
 Origami((1,2,3,4), (1,2)(3,4), 4)
