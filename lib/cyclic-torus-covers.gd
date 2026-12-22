@@ -10,7 +10,7 @@
 #! A **cyclic <M>n</M>-torus cover of degree <M>d</M>** is determined by its monodromy map <M>m: \pi_1(T_n) \to &ZZ;/d&ZZ;</M>.
 #! Recall that the fundamental group <M>\pi_1(T_n)</M> is a free
 #! group in <M>N = n^2 + 1</M> generators. If we choose a basis of <M>\pi_1(T_n)</M>, every cyclic torus cover origami can be
-#! described as vector in <M>(&ZZ;/d&ZZ;)^N</M>. We call this vector ** monodromy vector with respect to this basis**.
+#! described as a vector in <M>(&ZZ;/d&ZZ;)^N</M>. We call this vector ** monodromy vector with respect to this basis**.
 #! There are two bases (which we will call <M>L</M> and <M>S</M>) of the fundamental group of <M>T_n</M> which we will use.
 #! The base point is chosen as the midpoint of the lower left square.
 #! 
